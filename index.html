@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#142746">
+  <meta name="description" content="BABA OS؛ میز کار دیجیتال اختصاصی بابایی">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <title>BABA OS | میز کار بابایی</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div><strong>BABA OS</strong><small>میز کار شخصی بابایی</small></div>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="sidebarAvatar">ب</div>
+        <div><strong id="sidebarProfileName">بابایی</strong><small>خوش اومدی به فضای خودت</small></div>
+      </div>
+      <nav class="nav-list" aria-label="منوی اصلی">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> داشبورد</button>
+        <button class="nav-link" data-page="tasks"><span>✓</span> مدیریت کارها</button>
+        <button class="nav-link" data-page="notes"><span>▤</span> دفترچه یادداشت</button>
+        <button class="nav-link" data-page="homecar"><span>⌂</span> خانه و خودرو</button>
+        <button class="nav-link" data-page="assistant"><span>✧</span> دستیار هوشمند</button>
+        <button class="nav-link" data-page="memories"><span>♡</span> دنیای بابا</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note">«بین تمام کارهای امروز، زمانی هم برای خودت بذار.»</div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> تنظیمات و پشتیبان</button>
+        <small class="signature">ساخته‌شده با عشق، توسط زینب ♥</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+        <div class="topbar-title"><strong id="topTitle">داشبورد</strong><small id="todayLabel"></small></div>
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="تغییر پوسته">☼</button>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-card">
+          <div>
+            <span class="eyebrow">میز کار شخصی شما</span>
+            <h1 id="welcomeHeading">سلام بابایی <span>☀</span></h1>
+            <p>امروز هم فرصت خوبیه برای انجام کارهای مهم و ساختن اتفاق‌های خوب.</p>
+            <div class="welcome-date" id="welcomeDate"></div>
+            <div class="tehran-clock" aria-live="off"><span>ساعت تهران</span><strong id="tehranClock">--:--:--</strong></div>
+          </div>
+          
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">✓</div><div><small>کارهای امروز</small><strong id="todayTasksCount">۰</strong><small id="pendingText">در انتظار انجام</small></div></article>
+          <article class="stat-card"><div class="stat-icon gold">▤</div><div><small>یادداشت‌ها</small><strong id="notesCount">۰</strong><small>یادداشت ذخیره‌شده</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">⌂</div><div><small>یادآورهای خانه و خودرو</small><strong id="remindersCount">۰</strong><small>مورد ثبت‌شده</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">برنامه‌ریزی</span><h2>کارهای امروز</h2></div><button class="text-button" data-go="tasks">مشاهده همه ←</button></div>
+            <div id="dashboardTasks" class="compact-list empty-state">هنوز کاری برای امروز ثبت نشده.</div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">یادداشت‌های مهم</span><h2>دفترچه بابایی</h2></div><button class="text-button" data-go="notes">یادداشت‌ها ←</button></div>
+            <div id="dashboardNotes" class="compact-list empty-state">یادداشت مهمی اینجا نیست.</div>
+          </section>
+        </div>
+        <section class="quote-card"><div class="quote-mark">“</div><div><strong>یک یادآوری از طرف زینب</strong><p>بابایی، یادت نره بین تمام کارهای امروز، برای خودت هم وقت بذاری. دوستت دارم ♥</p></div><span class="tiny-heart">♥</span></section>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="page-heading"><div><span class="eyebrow">برنامه‌ریزی روزانه</span><h1>مدیریت کارها</h1><p>کارهای مهمت رو مرتب کن و با خیال راحت یکی‌یکی انجامشون بده.</p></div><button class="primary-btn" id="addTaskBtn">＋ کار جدید</button></div>
+        <div class="filter-row"><button class="filter-chip selected" data-task-filter="all">همه</button><button class="filter-chip" data-task-filter="open">در انتظار</button><button class="filter-chip" data-task-filter="done">انجام‌شده</button></div>
+        <div class="panel"><div id="taskList" class="item-list empty-state">هنوز کاری ثبت نشده. اولین کار رو اضافه کن.</div></div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="page-heading"><div><span class="eyebrow">ایده‌ها و نوشته‌ها</span><h1>دفترچه یادداشت</h1><p>هر چیزی که نباید فراموش بشه، اینجا جاشه.</p></div><button class="primary-btn" id="addNoteBtn">＋ یادداشت جدید</button></div>
+        <label class="search-box"><span>⌕</span><input id="noteSearch" type="search" placeholder="جست‌وجو در یادداشت‌ها..."></label>
+        <div id="noteList" class="notes-grid empty-state">هنوز یادداشتی ذخیره نشده.</div>
+      </section>
+
+      <section class="page" id="page-homecar">
+        <div class="page-heading"><div><span class="eyebrow">رسیدگی به کارهای مهم</span><h1>خانه و خودرو</h1><p>یادآوری سرویس‌ها و کارهای خانه در یک جای مرتب.</p></div><button class="primary-btn" id="addReminderBtn">＋ یادآور جدید</button></div>
+        <div class="reminder-info"><strong>یک نکته کوچک</strong><span>برای یادآوری‌های حساس، اعلان‌های گوشی را هم فعال نگه دار. این نسخه فعلاً یادآورها را داخل برنامه نمایش می‌دهد.</span></div>
+        <div id="reminderList" class="item-list panel empty-state">هنوز یادآوری‌ای ثبت نشده.</div>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="page-heading assistant-page-heading">
+          <div>
+            <span class="eyebrow">همراه فکری بابایی</span>
+            <h1>دستیار بابایی</h1>
+            <p>برای برنامه‌ریزی، نوشتن و مرتب‌کردن کارهای روزمره در کنارت هستم.</p>
+          </div>
+          <div class="assistant-status"><span class="assistant-status-dot"></span> آماده گفت‌وگو</div>
+        </div>
+
+        <div class="assistant-workspace">
+          <aside class="assistant-history panel">
+            <div class="assistant-history-head">
+              <div><span class="assistant-mini-label">آرشیو گفتگو</span><h2>گفتگوهای قبلی</h2></div>
+              <button class="assistant-icon-btn" id="assistantNewChat" type="button" title="گفت‌وگوی جدید" aria-label="گفت‌وگوی جدید">＋</button>
+            </div>
+            <button class="assistant-new-chat primary-btn" id="assistantNewChatWide" type="button">＋ گفت‌وگوی جدید</button>
+            <div class="assistant-history-list" id="assistantHistoryList">
+              <div class="assistant-history-empty">گفت‌وگوی ذخیره‌شده‌ای ندارید.</div>
+            </div>
+            <div class="assistant-history-foot">گفتگوها فقط روی همین دستگاه ذخیره می‌شوند.</div>
+          </aside>
+
+          <section class="assistant-chat panel" aria-label="گفت‌وگو با دستیار بابایی">
+            <header class="assistant-chat-header">
+              <div class="assistant-brand">
+                <div class="assistant-avatar assistant-avatar-small">✦</div>
+                <div><strong>دستیار بابایی</strong><small><span class="assistant-status-dot"></span> همراه روزمره بابایی</small></div>
+              </div>
+              <button class="assistant-clear-btn" id="assistantClearChat" type="button">پاک‌کردن گفتگو</button>
+            </header>
+
+            <div class="assistant-messages" id="assistantMessages" aria-live="polite">
+              <div class="assistant-welcome" id="assistantWelcome">
+                <div class="assistant-avatar">✦</div>
+                <h2>سلام بابایی! امروز چطور می‌تونم کمکت کنم؟</h2>
+                <p>از برنامه‌ریزی روزانه تا نوشتن متن و پیگیری کارها، درخواستت رو همین‌جا بنویس.</p>
+                <div class="assistant-suggestions">
+                  <button type="button" class="assistant-suggestion" data-prompt="کارهای امروز من رو بررسی کن و برای انجامشون یک برنامه پیشنهاد بده."><span>☀</span><b>برنامه‌ریزی روزانه</b><small>مرتب‌کردن کارهای امروز</small></button>
+                  <button type="button" class="assistant-suggestion" data-prompt="برای نوشتن یک نامه اداری رسمی کمکم کن."><span>✎</span><b>نوشتن متن اداری</b><small>نامه و پیام رسمی</small></button>
+                  <button type="button" class="assistant-suggestion" data-prompt="یک چک‌لیست برای رسیدگی به خانه و خودرو پیشنهاد بده."><span>⌂</span><b>خانه و خودرو</b><small>یادآوری و چک‌لیست</small></button>
+                  <button type="button" class="assistant-suggestion" data-prompt="کارهای انجام‌نشده من رو فهرست کن."><span>✓</span><b>پیگیری کارها</b><small>دیدن کارهای باقی‌مانده</small></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="assistant-composer-wrap">
+              <div class="assistant-composer">
+                <textarea id="assistantInput" rows="1" placeholder="پیامت رو برای دستیار بابایی بنویس..." aria-label="پیام شما"></textarea>
+                <button class="assistant-send-btn" id="assistantSend" type="button" aria-label="ارسال پیام" title="ارسال پیام">➤</button>
+              </div>
+              <div class="assistant-composer-note"><span>Enter برای ارسال · Shift + Enter برای خط جدید</span><span>نسخه آفلاین آزمایشی</span></div>
+            </div>
+          </section>
+        </div>
+        <div class="assistant-disclaimer">پاسخ‌های فعلی به‌صورت آفلاین و نمونه‌ای تولید می‌شوند. اتصال به هوش مصنوعی واقعی در مرحله بعد و از طریق سرویس امن انجام خواهد شد.</div>
+      </section>
+
+      <section class="page" id="page-memories">
+        <div class="memory-hero"><span class="eyebrow">یک گوشه مخصوص خودت</span><h1>دنیای بابا ♥</h1><p>این قسمت برای چیزهاییه که از کارهای روزمره مهم‌ترن.</p></div>
+        <div class="memory-grid">
+          <article class="memory-card"><div class="memory-icon">♡</div><h3>یک حرف از زینب</h3><p>بابایی، شاید همیشه نگم، اما بابت تمام زحمت‌ها و مهربونی‌هات ممنونم. امیدوارم همیشه دلت آروم و لبت خندون باشه.</p></article>
+          <article class="memory-card"><div class="memory-icon">✧</div><h3>یادگاری‌های ما</h3><p>اینجا می‌تونی عکس‌ها و خاطرات قشنگ خانوادگی رو نگه داری.</p><label class="upload-btn">＋ افزودن عکس<input type="file" id="memoryImage" accept="image/*" hidden></label><div id="memoryPreview" class="memory-preview"></div></article>
+        </div>
+        <div class="quote-card"><div class="quote-mark">“</div><div><strong>برای بهترین بابای دنیا</strong><p>این برنامه شاید کوچیک باشه، اما با کلی عشق ساخته شده؛ مخصوص تو، بابایی. ♥</p></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><span class="eyebrow">مدیریت اطلاعات</span><h1>تنظیمات و پشتیبان</h1><p>از اطلاعات برنامه یک نسخه پشتیبان نگه دار.</p></div></div>
+        <div class="panel settings-panel profile-settings">
+          <h2>پروفایل بابایی</h2>
+          <p>اسم و عکس دلخواهت رو تنظیم کن تا در بخش‌های مختلف برنامه نمایش داده بشه.</p>
+          <div class="profile-editor">
+            <div class="profile-photo-wrap">
+              <div class="profile-photo" id="profilePhotoPreview">ب</div>
+              <label class="secondary-btn upload-profile-btn">انتخاب عکس پروفایل<input type="file" id="profileImageInput" accept="image/*" hidden></label>
+              <button class="text-button" id="removeProfileImage" type="button">حذف عکس</button>
+            </div>
+            <div class="profile-fields">
+              <label class="field-label" for="profileNameInput">نام نمایشی</label>
+              <input class="settings-input" id="profileNameInput" maxlength="35" placeholder="مثلاً بابایی">
+              <button class="primary-btn" id="saveProfileBtn" type="button">ذخیره پروفایل</button>
+            </div>
+          </div>
+          <small class="muted">عکس و نام پروفایل فقط روی همین دستگاه ذخیره می‌شوند.</small>
+        </div>
+        <div class="panel settings-panel">
+          <h2>اعلان‌های یادآوری</h2>
+          <p>برای نمایش اعلان روی گوشی، اجازه اعلان مرورگر را فعال کن. وقتی برنامه باز باشد، یادآورها حتی بدون اینترنت هم بررسی می‌شوند.</p>
+          <button class="secondary-btn" id="enableNotificationsBtn" type="button">فعال‌سازی اعلان‌ها</button>
+          <small class="muted" id="notificationStatus">وضعیت اعلان‌ها بررسی نشده است.</small>
+        </div>
+        <div class="panel settings-panel">
+          <h2>پشتیبان‌گیری</h2><p>یک فایل JSON از کارها، یادداشت‌ها و یادآورها دریافت کن.</p>
+          <div class="button-row"><button class="primary-btn" id="exportBtn">↓ دریافت نسخه پشتیبان</button><label class="secondary-btn">↑ بازیابی نسخه پشتیبان<input type="file" id="importFile" accept="application/json" hidden></label></div>
+          <div class="warning-box">اطلاعات این نسخه روی همین مرورگر و همین دستگاه ذخیره می‌شود. با پاک کردن داده‌های مرورگر ممکن است اطلاعات از بین بروند؛ مرتب پشتیبان بگیر.</div>
+        </div>
+        <div class="panel settings-panel"><h2>درباره BABA OS</h2><p>نسخه اولیه اختصاصی بابایی · ساخته‌شده با عشق، توسط زینب ♥</p><span class="version">نسخه ۱.۲.۲</span></div>
+      </section>
+
+      <footer class="app-footer">BABA OS <span>•</span> با عشق برای بابایی ♥</footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <dialog id="itemDialog" class="modal">
+    <form method="dialog" class="modal-form" id="itemForm">
+      <div class="modal-heading"><h2 id="modalTitle">مورد جدید</h2><button class="icon-btn" id="closeModalX" type="button" aria-label="بستن">×</button></div>
+      <div id="modalFields"></div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">انصراف</button><button type="submit" class="primary-btn">ذخیره</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
